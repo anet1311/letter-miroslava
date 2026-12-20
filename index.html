@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Письмо для миледи Мирославы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Marck+Script&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+      radial-gradient(circle at 82% 14%, rgba(255, 244, 210, 0.22) 0%, rgba(255, 244, 210, 0.06) 14%, transparent 34%),
+      radial-gradient(circle at top, #1b2845 0%, #0d1526 55%, #070b14 100%);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #f3e5c8;
+  }
+
+  /* Луна */
+  .moon {
+    position: fixed;
+    top: 7%;
+    right: 12%;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffdf2 0%, #f5e6bd 55%, #d6be86 100%);
+    box-shadow:
+      0 0 35px rgba(255, 242, 198, 0.45),
+      0 0 85px rgba(200, 220, 255, 0.2);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.92;
+  }
+
+  /* Мерцающие звёзды */
+  #stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    background: #fff8e2;
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255, 245, 215, 0.8);
+    animation: twinkle ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Силуэт ночного леса и башни внизу */
+  .horizon {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.72;
+  }
+
+  .horizon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Падающий снег */
+  #snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  #snow span {
+    position: absolute;
+    color: rgba(255, 250, 240, 0.85);
+    top: -30px;
+    pointer-events: none;
+    animation: fall linear infinite;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(180deg);
+    }
+  }
+
+  /* Шлейф искр за курсором */
+  .sparkle-trail {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff8d6 0%, #f0c975 55%, transparent 100%);
+    box-shadow: 0 0 8px rgba(245, 210, 125, 0.85);
+    pointer-events: none;
+    z-index: 9;
+    transform: translate(-50%, -50%);
+    animation: trailFade 0.85s ease-out forwards;
+  }
+
+  @keyframes trailFade {
+    0% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -22px) scale(0.15); }
+  }
+
+  /* Осколки/пыльца от сургучной печати */
+  .seal-shard {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 8;
+    animation: shardBurst 0.95s ease-out forwards;
+  }
+
+  @keyframes shardBurst {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--tx), var(--ty)) scale(0.25);
+    }
+  }
+
+  .intro {
+    position: fixed;
+    top: 110px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #e6cfa3;
+    font-size: 26px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .box {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+
+  /* Тёплое свечение за конвертом */
+  .envelope-glow {
+    position: absolute;
+    width: 420px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242, 198, 114, 0.28) 0%, rgba(214, 150, 70, 0.1) 45%, transparent 72%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -56%);
+    pointer-events: none;
+    z-index: -1;
+    animation: glowPulse 4s ease-in-out infinite;
+    transition: opacity 0.6s ease;
+  }
+
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.75; transform: translate(-50%, -56%) scale(0.96); }
+    50% { opacity: 1; transform: translate(-50%, -56%) scale(1.04); }
+  }
+
+  .envelope-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .envelope {
+    width: 290px;
+    height: 185px;
+    margin: 0 auto;
+    background: linear-gradient(145deg, #dcc398, #c4a373);
+    border-radius: 4px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 25px rgba(92, 58, 22, 0.45);
+    border: 2px solid #8a6434;
+    overflow: visible;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  /* Реакция на наведение */
+  .envelope-wrapper:hover .envelope {
+    transform: translateY(-6px);
+    box-shadow:
+      0 26px 56px rgba(0, 0, 0, 0.8),
+      0 0 26px rgba(242, 200, 120, 0.35),
+      inset 0 0 25px rgba(92, 58, 22, 0.45);
+  }
+
+  .envelope-wrapper:hover .seal {
+    transform: translateX(-50%) scale(1.1);
+    box-shadow:
+      0 6px 14px rgba(0, 0, 0, 0.65),
+      0 0 18px rgba(220, 90, 60, 0.55),
+      inset 0 0 10px rgba(255, 200, 180, 0.35);
+  }
+
+  .flap {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    width: 0;
+    height: 0;
+    border-left: 145px solid transparent;
+    border-right: 145px solid transparent;
+    border-top: 100px solid #b89460;
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+  }
+
+  .seal {
+    position: absolute;
+    top: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    background: radial-gradient(circle at 35% 30%, #c93838, #7a1111 70%, #4d0808);
+    border-radius: 50%;
+    z-index: 4;
+    border: 2px solid #590a0a;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(255, 180, 180, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f0d098;
+    font-size: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.25s ease;
+    animation: sealPulse 2.8s ease-in-out infinite;
+  }
+
+  @keyframes sealPulse {
+    0%, 100% { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), inset 0 0 8px rgba(255, 180, 180, 0.25); }
+    50% { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65), 0 0 14px rgba(215, 70, 50, 0.45), inset 0 0 10px rgba(255, 200, 190, 0.35); }
+  }
+
+  .hint {
+    margin-top: 24px;
+    font-size: 20px;
+    font-style: italic;
+    color: #e6cfa3;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  .letter {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 92vw;
+    max-width: 480px;
+    max-height: 88vh;
+    overflow-y: auto;
+    transform: translate(-50%, 120%) scale(0.92);
+    background:
+      radial-gradient(circle at top left, rgba(255, 248, 228, 0.9), transparent 60%),
+      radial-gradient(circle at bottom right, rgba(201, 169, 114, 0.45), transparent 65%),
+      linear-gradient(160deg, #f6e7c6 0%, #ead2a4 50%, #dfc088 100%);
+    color: #2f1b0c;
+    padding: 34px 30px 26px;
+    border-radius: 6px;
+    border: 3px solid #7d5324;
+    box-shadow:
+      0 25px 65px rgba(0, 0, 0, 0.85),
+      inset 0 0 45px rgba(107, 67, 25, 0.4),
+      inset 0 0 0 6px rgba(125, 83, 36, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+    z-index: 10;
+    text-align: left;
+  }
+
+  .letter-date {
+    text-align: center;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7a1c1c;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .letter h2 {
+    text-align: center;
+    font-family: 'Marck Script', 'Cormorant Garamond', cursive;
+    font-size: 30px;
+    font-weight: 400;
+    color: #3d1d0a;
+    margin: 6px 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(125, 83, 36, 0.45);
+    line-height: 1.25;
+  }
+
+  .letter p {
+    font-size: 19px;
+    line-height: 1.55;
+    margin: 0 0 14px;
+    text-indent: 14px;
+    color: #2b180a;
+  }
+
+  .letter p.greeting {
+    text-indent: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #5c1818;
+    margin-bottom: 14px;
+  }
+
+  .dropcap {
+    font-size: 36px;
+    line-height: 1;
+    margin-right: 2px;
+    color: #7a1c1c;
+    font-weight: 700;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .letter .signature {
+    margin-top: 22px;
+    text-align: right;
+    font-family: 'Marck Script', 'Cormorant Garamond', cursive;
+    font-size: 24px;
+    color: #3d1d0a;
+    line-height: 1.4;
+  }
+
+  .ornament {
+    text-align: center;
+    color: #7a1c1c;
+    font-size: 18px;
+    margin: 8px 0 14px;
+    letter-spacing: 6px;
+    opacity: 0.85;
+  }
+
+  /* Кнопка «Сложить грамоту» */
+  .close-btn-wrap {
+    text-align: center;
+    margin-top: 22px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(125, 83, 36, 0.3);
+  }
+
+  .close-btn {
+    background: transparent;
+    border: 1px solid #7a1c1c;
+    color: #7a1c1c;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 6px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+  }
+
+  .close-btn:hover {
+    background: #7a1c1c;
+    color: #f6e7c6;
+    transform: translateY(-1px);
+  }
+
+  /* Открытое состояние */
+  .open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .open .seal {
+    opacity: 0;
+  }
+
+  .open .envelope-wrapper,
+  .open .envelope-glow {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.9);
+  }
+
+  .open .intro {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .open .letter {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .heart {
+    position: fixed;
+    font-size: 22px;
+    pointer-events: none;
+    animation: up 3.2s ease-out forwards;
+    z-index: 6;
+  }
+
+  @keyframes up {
+    to {
+      transform: translateY(-180px) scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .moon { width: 48px; height: 48px; top: 10%; right: 8%; }
+    .horizon { height: 100px; }
+    .intro { font-size: 21px; top: 96px; }
+    .letter { padding: 24px 20px 20px; }
+    .letter h2 { font-size: 26px; }
+    .letter p { font-size: 17px; line-height: 1.5; }
+    .letter .signature { font-size: 22px; }
+    .envelope-glow { width: 320px; height: 240px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div class="moon"></div>
+
+<div class="horizon" aria-hidden="true">
+  <svg viewBox="0 0 1440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,150 L0,115 L35,98 L65,112 L95,88 L120,108 L155,75 L180,104 L210,92 L245,116 L285,96 L325,112 L360,82 L390,106 L435,98 L475,120 L520,105 L560,85 L590,108 L630,96 L670,116 L710,98 L745,108 L780,72 L795,72 L795,55 L808,35 L821,55 L821,72 L836,72 L836,105 L875,92 L910,112 L955,88 L990,110 L1030,96 L1070,116 L1115,82 L1145,108 L1190,94 L1235,115 L1275,86 L1310,106 L1350,90 L1390,112 L1440,95 L1440,150 Z" fill="#060911"/>
+    <path d="M0,150 L0,126 L70,114 L145,128 L230,110 L310,126 L400,116 L495,130 L585,118 L680,128 L765,118 L860,128 L950,114 L1045,126 L1140,112 L1240,128 L1340,116 L1440,124 L1440,150 Z" fill="#03050a"/>
+  </svg>
+</div>
+
+<div id="snow"></div>
+<div class="intro">Вам пришло новое письмо</div>
+
+<div class="box" id="box">
+  <div class="envelope-glow"></div>
+  <div class="envelope-wrapper" id="envelopeWrapper">
+    <div class="envelope">
+      <div class="flap"></div>
+      <div class="seal" id="seal" title="Сломать печать">⚜</div>
+    </div>
+    <div class="hint">Сломите сургучную печать, дабы прочесть послание...</div>
+  </div>
+
+  <div class="letter" role="article">
+    <div class="letter-date">✦ 24.12 ✦</div>
+    <h2>Напоминание о предстоящем событии</h2>
+    <div class="ornament">❖ ─── ⚜ ─── ❖</div>
+
+    <p class="greeting">Дорогая миледи Мирослава!</p>
+    <p><span class="dropcap">Д</span>а достигнет сие письмо Ваших рук прежде, чем зимний ветер укроет дороги снегом.</p>
+    <p>Сим напоминаю, что вскоре нам надлежит отправиться в совместное странствие по заснеженным улицам.</p>
+    <p>Пусть сердце Ваше будет исполнено радости, а зимние одеяния надёжно уберегут Вас от морозов.</p>
+    <p>С радостью ожидаю дня, когда нам вновь доведётся встретиться.</p>
+    <p>Да сопутствует Вам удача.</p>
+
+    <div class="signature">
+      До скорой встречи, миледи.<br>
+      Ваша Анька. 🤍
+    </div>
+
+    <div class="close-btn-wrap">
+      <button type="button" class="close-btn" id="closeBtn">Сложить письмо</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Мерцающие звёзды
+  const starsContainer = document.getElementById("stars");
+  for (let i = 0; i < 35; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    const size = (1.5 + Math.random() * 2.5).toFixed(1);
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = (Math.random() * 100) + "%";
+    star.style.top = (Math.random() * 68) + "%";
+    star.style.animationDuration = (2.2 + Math.random() * 3.8).toFixed(2) + "s";
+    star.style.animationDelay = (-Math.random() * 4).toFixed(2) + "s";
+    starsContainer.appendChild(star);
+  }
+
+  // Снегопад (только смайлики ❄)
+  const snowContainer = document.getElementById("snow");
+  for (let i = 0; i < 75; i++) {
+    const s = document.createElement("span");
+    s.innerHTML = "❄";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.fontSize = (9 + Math.random() * 14) + "px";
+    s.style.animationDuration = (5 + Math.random() * 8) + "s";
+    s.style.animationDelay = (-Math.random() * 10) + "s";
+    s.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+    snowContainer.appendChild(s);
+  }
+
+  // Шлейф золотистых искр за курсором (только на устройствах с мышью)
+  let lastSparkleTime = 0;
+  document.addEventListener("mousemove", function (e) {
+    const now = Date.now();
+    if (now - lastSparkleTime < 45) return;
+    lastSparkleTime = now;
+
+    const sp = document.createElement("div");
+    sp.className = "sparkle-trail";
+    sp.style.left = e.clientX + "px";
+    sp.style.top = e.clientY + "px";
+    const s = (4 + Math.random() * 4).toFixed(1);
+    sp.style.width = s + "px";
+    sp.style.height = s + "px";
+    document.body.appendChild(sp);
+    setTimeout(() => sp.remove(), 900);
+  });
+
+  // Открытие письма и раскол печати
+  const box = document.getElementById("box");
+  const wrapper = document.getElementById("envelopeWrapper");
+  const seal = document.getElementById("seal");
+  const closeBtn = document.getElementById("closeBtn");
+
+  wrapper.addEventListener("click", function () {
+    if (box.classList.contains("open")) return;
+
+    // Разлёт осколков и золотой пыльцы от печати
+    const rect = seal.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const colors = ["#b82828", "#7a1111", "#f0c975", "#ffdf91", "#9e1c1c"];
+    for (let i = 0; i < 14; i++) {
+      const shard = document.createElement("div");
+      shard.className = "seal-shard";
+      const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.4;
+      const dist = 45 + Math.random() * 65;
+      shard.style.left = cx + "px";
+      shard.style.top = cy + "px";
+      shard.style.background = colors[i % colors.length];
+      shard.style.boxShadow = "0 0 8px " + colors[i % colors.length];
+      shard.style.setProperty("--tx", (Math.cos(angle) * dist).toFixed(1) + "px");
+      shard.style.setProperty("--ty", (Math.sin(angle) * dist).toFixed(1) + "px");
+      document.body.appendChild(shard);
+      setTimeout(() => shard.remove(), 1000);
+    }
+
+    const introEl = document.querySelector(".intro");
+    if (introEl) introEl.style.opacity = "0";
+    box.classList.add("open");
+
+    for (let i = 0; i < 7; i++) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerHTML = i % 2 === 0 ? "🤍" : "✨";
+      h.style.left = (35 + Math.random() * 30) + "%";
+      h.style.top = (45 + Math.random() * 15) + "%";
+      h.style.animationDelay = (i * 0.12) + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 3800);
+    }
+  });
+
+  // Свернуть письмо обратно в конверт
+  closeBtn.addEventListener("click", function () {
+    box.classList.remove("open");
+    const introEl = document.querySelector(".intro");
+    if (introEl) {
+      introEl.style.opacity = "";
+    }
+  });
+</script>
+
+</body>
+</html>
