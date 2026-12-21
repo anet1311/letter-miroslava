@@ -502,18 +502,23 @@
     .lily-decor--right { width: 92px; top: 150px; right: -12px; opacity: 0.18; }
   }
 
-  .letter-lily-corner {
-    position: absolute;
-    left: -8px;
-    bottom: -10px;
-    width: 120px;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.78;
-    filter: drop-shadow(0 1px 2px rgba(47, 27, 12, 0.14));
-  }
+ .letter-lily-corner {
+  position: absolute;
+  left: -8px;
+  bottom: -10px;
+  width: 118px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.78;
+}
 
-  .letter-lily-corner img,
+.letter-lily-corner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: sepia(0.25) contrast(1.05);
+}
   .letter-lily-corner svg {
     width: 100%;
     height: auto;
