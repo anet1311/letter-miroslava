@@ -120,7 +120,7 @@
   }
 
   @keyframes trailFade {
-    0% { opacity: 0.95; transform: translate(-50%, -50%) scale(1); }
+    0% { opacity: 0.95; transform: translate(-50%, -52%) scale(1); }
     100% { opacity: 0; transform: translate(-50%, -22px) scale(0.15); }
   }
 
@@ -297,15 +297,15 @@
     top: 50%;
     width: 92vw;
     max-width: 480px;
-    max-height: 88vh;
-    overflow-y: auto;
+    max-height: 94vh;
+    overflow-x: hidden; overflow-y: auto;
     transform: translate(-50%, 120%) scale(0.92);
     background:
       radial-gradient(circle at top left, rgba(255, 248, 228, 0.9), transparent 60%),
       radial-gradient(circle at bottom right, rgba(201, 169, 114, 0.45), transparent 65%),
       linear-gradient(160deg, #f6e7c6 0%, #ead2a4 50%, #dfc088 100%);
     color: #2f1b0c;
-    padding: 34px 30px 26px;
+    padding: 22px 26px 18px;
     border-radius: 6px;
     border: 3px solid #7d5324;
     box-shadow:
@@ -335,26 +335,26 @@
     font-size: 30px;
     font-weight: 400;
     color: #3d1d0a;
-    margin: 6px 0 18px;
-    padding-bottom: 12px;
+    margin: 4px 0 10px;
+    padding-bottom: 8px;
     border-bottom: 1px solid rgba(125, 83, 36, 0.45);
     line-height: 1.25;
   }
 
   .letter p {
-    font-size: 19px;
-    line-height: 1.55;
-    margin: 0 0 14px;
+    font-size: 17.5px;
+    line-height: 1.42;
+    margin: 0 0 9px;
     text-indent: 14px;
     color: #2b180a;
   }
 
   .letter p.greeting {
     text-indent: 0;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     color: #5c1818;
-    margin-bottom: 14px;
+    margin-bottom: 9px;
   }
 
   .dropcap {
@@ -367,28 +367,38 @@
   }
 
   .letter .signature {
-    margin-top: 22px;
+    margin-top: 12px;
     text-align: right;
     font-family: 'Marck Script', 'Cormorant Garamond', cursive;
-    font-size: 24px;
+    font-size: 22px;
     color: #3d1d0a;
     line-height: 1.4;
   }
 
   .ornament {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     color: #7a1c1c;
     font-size: 18px;
-    margin: 8px 0 14px;
-    letter-spacing: 6px;
-    opacity: 0.85;
+    margin: 4px 0 8px;
+    letter-spacing: 4px;
+    opacity: 0.9;
   }
+
+  .ornament svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
 
   /* Кнопка «Сложить грамоту» */
   .close-btn-wrap {
     text-align: center;
-    margin-top: 22px;
-    padding-top: 12px;
+    margin-top: 12px;
+    padding-top: 8px;
     border-top: 1px solid rgba(125, 83, 36, 0.3);
   }
 
@@ -464,10 +474,80 @@
     .letter .signature { font-size: 22px; }
     .envelope-glow { width: 320px; height: 240px; }
   }
+  /* Тонкие силуэты лилий на фоне */
+  .lily-decor {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.24;
+    filter: drop-shadow(0 0 12px rgba(242, 214, 155, 0.22));
+  }
+
+  .lily-decor--left {
+    left: -18px;
+    bottom: 68px;
+    width: 155px;
+    transform: rotate(-8deg);
+  }
+
+  .lily-decor--right {
+    right: -16px;
+    top: 135px;
+    width: 138px;
+    transform: scaleX(-1) rotate(-14deg);
+  }
+
+  @media (max-width: 480px) {
+    .lily-decor--left { width: 105px; bottom: 52px; left: -14px; opacity: 0.2; }
+    .lily-decor--right { width: 92px; top: 150px; right: -12px; opacity: 0.18; }
+  }
+  .letter-lily-corner {
+    position: absolute;
+    left: -10px;
+    bottom: -12px;
+    width: 112px;
+    height: 152px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.78;
+    filter: drop-shadow(0 1px 2px rgba(47, 27, 12, 0.14));
+  }
+
+  .letter-lily-corner svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .letter > *:not(.letter-lily-corner) {
+    position: relative;
+    z-index: 3;
+  }
+
+  @media (max-width: 480px) {
+    .letter { padding: 18px 18px 14px; }
+    .letter h2 { font-size: 25px; margin: 2px 0 8px; padding-bottom: 6px; }
+    .letter p { font-size: 16.5px; line-height: 1.38; margin: 0 0 8px; }
+    .letter .signature { font-size: 20px; margin-top: 10px; }
+    .letter-lily-corner {
+      width: 92px;
+      height: 126px;
+      left: -8px;
+      bottom: -10px;
+      opacity: 0.72;
+    }
+  }
+
+  .letter {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .letter::-webkit-scrollbar {
+    display: none;
+  }
 </style>
 </head>
 <body>
-
 <div id="stars"></div>
 <div class="moon"></div>
 
@@ -492,12 +572,29 @@
   </div>
 
   <div class="letter" role="article">
-    <div class="letter-date">✦ 24.12 ✦</div>
+  <div class="letter-lily-corner" aria-hidden="true">
+    <img src="lily.png" alt="">
+  </div>
+<div class="letter-date">✦ 24.12 ✦</div>
     <h2>Напоминание о предстоящем событии</h2>
-    <div class="ornament">❖ ─── ⚜ ─── ❖</div>
+    <div class="ornament">
+      <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4 C13 10 13 15 16 20 C19 15 19 10 16 4 Z" fill="#7a1c1c" opacity="0.85"/>
+        <path d="M16 20 C10 16 6 17 4 21 C9 22 13 22 16 20 Z" fill="#7a1c1c" opacity="0.72"/>
+        <path d="M16 20 C22 16 26 17 28 21 C23 22 19 22 16 20 Z" fill="#7a1c1c" opacity="0.72"/>
+        <path d="M16 20 L16 29" stroke="#5c3a16" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>─── ⚜ ───</span>
+      <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4 C13 10 13 15 16 20 C19 15 19 10 16 4 Z" fill="#7a1c1c" opacity="0.85"/>
+        <path d="M16 20 C10 16 6 17 4 21 C9 22 13 22 16 20 Z" fill="#7a1c1c" opacity="0.72"/>
+        <path d="M16 20 C22 16 26 17 28 21 C23 22 19 22 16 20 Z" fill="#7a1c1c" opacity="0.72"/>
+        <path d="M16 20 L16 29" stroke="#5c3a16" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
 
     <p class="greeting">Дорогая миледи Мирослава!</p>
-    <p><span class="dropcap">Д</span>а достигнет сие письмо Ваших рук прежде, чем зимний ветер укроет дороги снегом.</p>
+    <p><span class="dropcap">Д</span>а достигнет сие письмо Ваших рук в эти зимние дни, когда снег укрыл дороги своим белым покровом.</p>
     <p>Сим напоминаю, что вскоре нам надлежит отправиться в совместное странствие по заснеженным улицам.</p>
     <p>Пусть сердце Ваше будет исполнено радости, а зимние одеяния надёжно уберегут Вас от морозов.</p>
     <p>С радостью ожидаю дня, когда нам вновь доведётся встретиться.</p>
