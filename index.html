@@ -474,7 +474,7 @@
     .letter .signature { font-size: 22px; }
     .envelope-glow { width: 320px; height: 240px; }
   }
- /* Тонкие силуэты лилий на фоне */
+/* Тонкие силуэты лилий на фоне */
   .lily-decor {
     position: fixed;
     pointer-events: none;
@@ -502,24 +502,17 @@
     .lily-decor--right { width: 92px; top: 150px; right: -12px; opacity: 0.18; }
   }
 
- .letter-lily-corner {
+  .letter-lily-corner {
     position: absolute;
     left: -14px;
     bottom: -16px;
     width: 195px;
     pointer-events: none;
-    z-index: 2;
+    z-index: 4;
     opacity: 0.82;
   }
 
-  .letter-lily-corner img {
-    width: 100%;
-    height: auto;
-    display: block;
-    mix-blend-mode: multiply;
-    filter: sepia(0.25) contrast(1.05);
-  }
- 
+  .letter-lily-corner img,
   .letter-lily-corner svg {
     width: 100%;
     height: auto;
@@ -532,13 +525,30 @@
     position: relative;
     z-index: 3;
   }
+ 
+ .sig-heart {
+    display: inline-block;
+    margin-left: 4px;
+    color: rgba(75, 42, 18, 0.85);
+    font-size: 0.95em;
+    line-height: 1;
+    transform: translateY(1px);
+  }
 
- @media (max-width: 480px) {
+  /* Уводим горизонтальные полоски/разделители под лилию */
+  .letter hr,
+  .letter .divider,
+  .letter .rule {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 480px) {
     .letter { padding: 18px 18px 14px; }
     .letter h2 { font-size: 25px; margin: 2px 0 8px; padding-bottom: 6px; }
     .letter p { font-size: 16.5px; line-height: 1.38; margin: 0 0 8px; }
     .letter .signature { font-size: 20px; margin-top: 10px; }
-   .letter-lily-corner {
+    .letter-lily-corner {
       width: 162px;
       left: -10px;
       bottom: -12px;
@@ -552,6 +562,7 @@
   }
   .letter::-webkit-scrollbar {
     display: none;
+  }
   }
 </style>
 </head>
@@ -608,9 +619,9 @@
     <p>С радостью ожидаю дня, когда нам вновь доведётся встретиться.</p>
     <p>Да сопутствует Вам удача.</p>
 
-    <div class="signature">
+   <div class="signature">
       До скорой встречи, миледи.<br>
-      Ваша Анька. 🤍
+      Ваша Анька. <span class="sig-heart" aria-hidden="true">♡</span>
     </div>
 
     <div class="close-btn-wrap">
